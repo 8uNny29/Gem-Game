@@ -1,134 +1,197 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#050a1f" />
     <title>Gem Game</title>
     <link rel="stylesheet" href="src/styles/styles.css" />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap"
     />
   </head>
   <body>
-    <nav class="hidden">
-      <div class="nav-content">
-        <h3>Score: <i id="score">0</i></h3>
-        <h3>Time: <i id="time">15</i></h3>
-      </div>
-    </nav>
-
-    <div class="main-menu">
-      <h1>Welcome to Gem Game</h1>
-      <button id="startGameBtn">Start Game</button>
-      <button id="howToPlayBtn">How to play?</button>
-      <button id="creditsBtn">Credits</button>
-    </div>
-
-    <div class="how-to-play hidden">
-      <div class="how-to-play-content">
-        <h1>How to Play</h1>
-        <p>
-          Selamat datang di Gem Game! Tujuan Anda adalah mengumpulkan permata
-          sebanyak-banyaknya mungkin dalam batas waktu yang ditentukan.
-        </p>
-        <hr />
-        <ul>
-          <li>Klik permata yang muncul di layar untuk mengumpulkannya.</li>
-          <li>Setiap permata memiliki nilai poin yang berbeda:</li>
-          <ul>
-            <li>Amber: 10 points</li>
-            <li>Amethyst: 50 points</li>
-            <li>Diamond: 20 points</li>
-            <li>Emerald: 25 points</li>
-            <li>Sapphire: 30 points</li>
-            <li>Stone: -30 points</li>
-          </ul>
-          <li>
-            Hindari untuk mengklik batu, karena bisa mengurangi point anda.
-          </li>
-          <li>Permainan berakhir ketika waktu habis.</li>
-        </ul>
-        <button id="backToMainMenuFromHowToPlayBtn" class="back-button">
-          Back
-        </button>
-      </div>
-    </div>
-
-    <div id="difficulty-selection" class="difficulty-selection hidden">
-      <h2>Select Difficulty</h2>
-      <button id="easyBtn" class="difficulty-btn">Easy</button>
-      <button id="mediumBtn" class="difficulty-btn">Medium</button>
-      <button id="hardBtn" class="difficulty-btn">Hard</button>
-      <button id="backMainMenuBtn" class="back-button">Back</button>
-    </div>
-
-    <div class="credits-page hidden">
-      <div class="credits-content">
-        <h1>Credits</h1>
-        <hr />
-        <div class="credit-section">
-          <h2>Development Team</h2>
-          <ul>
-            <li>Muhammad Rafi Rabani - Lead Developer</li>
-            <li>ChatGPT - Game Designer</li>
-            <li>HISS TKJ - QA Tester</li>
-          </ul>
+    <div id="app">
+      <!-- MENU UTAMA -->
+      <section data-screen="menu" class="screen screen--center">
+        <div class="menu-card">
+          <h1 class="title">Gem Game</h1>
+          <p class="subtitle">Kumpulkan permata sebanyak mungkin sebelum waktu habis!</p>
+          <div class="menu-actions">
+            <button type="button" class="btn btn--primary" id="startGameBtn">Mulai</button>
+            <button type="button" class="btn btn--ghost" id="howToPlayBtn">Cara Bermain</button>
+            <button type="button" class="btn btn--ghost" id="settingsBtn">Pengaturan</button>
+            <button type="button" class="btn btn--ghost" id="creditsBtn">Kredit</button>
+          </div>
         </div>
-        <hr />
-        <div class="credit-section">
-          <h2>Special Thanks</h2>
-          <ul>
+      </section>
+
+      <!-- PILIH KESULITAN -->
+      <section data-screen="difficulty" class="screen screen--center" hidden>
+        <div class="panel">
+          <h2 class="screen-title">Pilih Kesulitan</h2>
+          <div class="difficulty-grid">
+            <button type="button" class="difficulty-card" data-difficulty="easy">
+              <span class="difficulty-card__name">Mudah</span>
+              <span class="difficulty-card__meta">30 detik · 5 permata</span>
+              <span class="difficulty-card__record">Rekor: <b data-record="easy">0</b></span>
+            </button>
+            <button type="button" class="difficulty-card" data-difficulty="medium">
+              <span class="difficulty-card__name">Sedang</span>
+              <span class="difficulty-card__meta">25 detik · 6 permata</span>
+              <span class="difficulty-card__record">Rekor: <b data-record="medium">0</b></span>
+            </button>
+            <button type="button" class="difficulty-card" data-difficulty="hard">
+              <span class="difficulty-card__name">Sulit</span>
+              <span class="difficulty-card__meta">20 detik · 7 permata</span>
+              <span class="difficulty-card__record">Rekor: <b data-record="hard">0</b></span>
+            </button>
+          </div>
+          <button type="button" class="btn btn--ghost btn--block" data-back>Kembali</button>
+        </div>
+      </section>
+
+      <!-- CARA BERMAIN -->
+      <section data-screen="howto" class="screen screen--center" hidden>
+        <div class="panel panel--scroll">
+          <h2 class="screen-title">Cara Bermain</h2>
+          <p class="text">
+            Kumpulkan permata sebanyak mungkin dalam batas waktu. Tap permata
+            untuk mengambilnya sebelum menghilang.
+          </p>
+
+          <h3 class="section-heading">Permata Biasa</h3>
+          <ul class="legend">
+            <li><img src="src/assets/images/gems/amber.png" alt="" /><span>Amber</span><b>10</b></li>
+            <li><img src="src/assets/images/gems/diamond.png" alt="" /><span>Diamond</span><b>20</b></li>
+            <li><img src="src/assets/images/gems/emerald.png" alt="" /><span>Emerald</span><b>25</b></li>
+            <li><img src="src/assets/images/gems/sapphire.png" alt="" /><span>Sapphire</span><b>30</b></li>
+            <li><img src="src/assets/images/gems/amethyst.png" alt="" /><span>Amethyst</span><b>50</b></li>
+          </ul>
+
+          <h3 class="section-heading">Permata Spesial</h3>
+          <ul class="legend">
+            <li><img src="src/assets/images/gems/ruby.png" alt="" /><span>Ruby</span><b>+100 poin</b></li>
+            <li><img src="src/assets/images/gems/pearl.png" alt="" /><span>Pearl</span><b>+3 detik</b></li>
+            <li><img src="src/assets/images/gems/aquamarine.png" alt="" /><span>Aquamarine</span><b>Bekukan waktu 3 dtk</b></li>
+            <li><img src="src/assets/images/gems/tanzanite.png" alt="" /><span>Tanzanite</span><b>Poin x2 selama 5 dtk</b></li>
+          </ul>
+
+          <h3 class="section-heading">Hati-hati Batu!</h3>
+          <ul class="legend">
+            <li><img src="src/assets/images/gems/stone.png" alt="" /><span>Batu</span><b>-30 poin & reset kombo</b></li>
+          </ul>
+
+          <h3 class="section-heading">Kombo</h3>
+          <p class="text">
+            Kumpulkan permata beruntun dalam 1,5 detik untuk menaikkan kombo.
+            Semakin tinggi kombo, semakin besar pengali poin (hingga x5).
+          </p>
+          <button type="button" class="btn btn--ghost btn--block" data-back>Kembali</button>
+        </div>
+      </section>
+
+      <!-- PENGATURAN -->
+      <section data-screen="settings" class="screen screen--center" hidden>
+        <div class="panel">
+          <h2 class="screen-title">Pengaturan</h2>
+          <div class="setting-row">
+            <span>Musik</span>
+            <button type="button" class="toggle" id="musicToggle" role="switch" aria-checked="true">
+              <span class="toggle__knob"></span>
+            </button>
+          </div>
+          <div class="setting-row">
+            <span>Efek Suara</span>
+            <button type="button" class="toggle" id="sfxToggle" role="switch" aria-checked="true">
+              <span class="toggle__knob"></span>
+            </button>
+          </div>
+          <button type="button" class="btn btn--ghost btn--block" data-back>Kembali</button>
+        </div>
+      </section>
+
+      <!-- KREDIT -->
+      <section data-screen="credits" class="screen screen--center" hidden>
+        <div class="panel">
+          <h2 class="screen-title">Kredit</h2>
+          <h3 class="section-heading">Tim Pengembang</h3>
+          <ul class="plain-list">
+            <li>Muhammad Rafi Rabani — Lead Developer</li>
+            <li>ChatGPT — Game Designer</li>
+            <li>HISS TKJ — QA Tester</li>
+          </ul>
+          <h3 class="section-heading">Terima Kasih</h3>
+          <ul class="plain-list">
             <li>HISS TKJ</li>
             <li>ChatGPT</li>
           </ul>
+          <p class="text">Terima kasih kepada semua pendukung dan penguji beta!</p>
+          <button type="button" class="btn btn--ghost btn--block" data-back>Kembali</button>
         </div>
-        <hr />
-        <div class="credit-section">
-          <h2>Support</h2>
-          <p>Thank you to all our supporters and beta testers!</p>
+      </section>
+
+      <!-- PERMAINAN -->
+      <section data-screen="gameplay" class="screen screen--game" hidden>
+        <header class="hud">
+          <div class="hud__stat">
+            <span class="hud__label">Skor</span>
+            <span class="hud__value" id="score">0</span>
+          </div>
+          <div class="hud__stat">
+            <span class="hud__label">Waktu</span>
+            <span class="hud__value" id="time">0</span>
+          </div>
+          <div class="hud__stat hud__stat--combo">
+            <span class="hud__label">Kombo <b id="combo">0</b> <i id="multiplier">x1</i></span>
+            <div class="combo-bar"><div class="combo-bar__fill" id="comboBar"></div></div>
+          </div>
+          <button type="button" class="btn btn--icon" id="pauseBtn" aria-label="Jeda">❚❚</button>
+        </header>
+
+        <div class="effect-badges" id="effectBadges" aria-live="polite"></div>
+
+        <div class="gameplay" id="gameplay"></div>
+
+        <!-- Overlay Jeda -->
+        <div class="overlay" id="pauseOverlay" hidden>
+          <div class="overlay__panel">
+            <h2 class="screen-title">Jeda</h2>
+            <button type="button" class="btn btn--primary btn--block" id="resumeBtn">Lanjutkan</button>
+            <button type="button" class="btn btn--ghost btn--block" id="retryPauseBtn">Ulangi</button>
+            <button type="button" class="btn btn--ghost btn--block" id="menuPauseBtn">Menu Utama</button>
+          </div>
         </div>
-        <button id="backBtn">Back</button>
-      </div>
+
+        <!-- Overlay Game Over -->
+        <div class="overlay" id="gameoverOverlay" hidden>
+          <div class="overlay__panel">
+            <h2 class="screen-title">Waktu Habis!</h2>
+            <div class="record-badge" id="recordBadge" hidden>Rekor Baru!</div>
+            <p class="final-score">Skor Akhir <b id="finalScore">0</b></p>
+            <p class="final-record">Rekor <span id="finalRecord">0</span></p>
+            <ul class="stats">
+              <li><span>Permata dikumpulkan</span><b id="statCollected">0</b></li>
+              <li><span>Batu terkena</span><b id="statStones">0</b></li>
+              <li><span>Kombo tertinggi</span><b id="statMaxCombo">0</b></li>
+            </ul>
+            <button type="button" class="btn btn--primary btn--block" id="restartBtn">Main Lagi</button>
+            <button type="button" class="btn btn--ghost btn--block" id="changeDifficultyBtn">Ganti Kesulitan</button>
+            <button type="button" class="btn btn--ghost btn--block" id="menuGameoverBtn">Menu Utama</button>
+          </div>
+        </div>
+      </section>
     </div>
 
-    <div class="gameplay-area hidden">
-      <div class="gameplay hidden"></div>
-    </div>
+    <!-- Efek & partikel -->
+    <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
 
-    <div class="game-over hidden">
-      <h1>Time out!</h1>
-      <p>Your final score is <i id="final-score">0</i></p>
-      <button id="restart-button">Restart</button>
-      <button id="back-button">Main Menu</button>
-    </div>
-
-    <audio
-      src="src/assets/sounds/sci-fi-click.wav"
-      id="clickSound"
-      preload="auto"
-    ></audio>
-    <audio
-      src="src/assets/sounds/select-click.wav"
-      id="selectSound"
-      preload="auto"
-    ></audio>
-    <audio
-      src="src/assets/sounds/collect-click.mp3"
-      id="collectSound"
-      preload="auto"
-    ></audio>
-    <audio
-      src="src/assets/sounds/end-sound.mp3"
-      id="endSound"
-      preload="auto"
-    ></audio>
-    <audio
-      src="src/assets/sounds/background-music.mp3"
-      id="backgroundMusic"
-      preload="auto"
-      loop
-    ></audio>
+    <audio src="src/assets/sounds/sci-fi-click.wav" id="clickSound" preload="auto"></audio>
+    <audio src="src/assets/sounds/select-click.wav" id="selectSound" preload="auto"></audio>
+    <audio src="src/assets/sounds/collect-click.mp3" id="collectSound" preload="auto"></audio>
+    <audio src="src/assets/sounds/end-sound.mp3" id="endSound" preload="auto"></audio>
+    <audio src="src/assets/sounds/background-music.mp3" id="backgroundMusic" preload="auto" loop></audio>
 
     <script src="src/scripts/scripts.js"></script>
   </body>
